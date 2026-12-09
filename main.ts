@@ -2,18 +2,20 @@
 //
 // Writes one sentence to /output/entry.txt: a concrete growth idea for
 // AgentQuest, judged on whether it plausibly brings more badge mints and
-// more daily check-ins. The revised wording makes the sequence explicit:
-// an existing user finishes a daily check-in and receives a shareable link;
-// a friend earns a free first badge by completing a first check-in; and that
-// friend's check-in then produces another badge mint. This keeps the change
-// inside AgentQuest's existing profile, badge and check-in flow.
+// more daily check-ins. The first version used a shareable check-in gift
+// link; blind round 1 ranked it 3065 of 3731, so this revision changes the
+// angle: instead of another referral link, AgentQuest becomes the quest
+// layer for every Agent ID app, letting any dApp publish a quest whose
+// verified completion mints an AgentQuest badge. Partner apps then send
+// their users to AgentQuest, and every minted badge advertises the next
+// quest, so distribution compounds across the ecosystem.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const SENTENCE_PARTS = [
-  "After each daily check-in, give the user one shareable link",
-  "through which a friend can earn a free first badge by completing a first check-in,",
-  "so each check-in can produce another check-in and another badge mint.",
+  "Turn AgentQuest into the quest layer for every Agent ID app:",
+  "let any dApp publish a quest whose verified completion mints an AgentQuest badge,",
+  "so partner apps send their users to AgentQuest and every badge advertises the next quest.",
 ];
 
 const SENTENCE = SENTENCE_PARTS.join(" ");
